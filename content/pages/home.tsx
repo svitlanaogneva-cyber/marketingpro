@@ -463,10 +463,10 @@ export default function Home() {
         <div className="founder-grid">
           <div className="founder-photo">
             <div className="media">
-              <Image src="/assets/img/founder.jpg" width="547" height="740" alt="Світлана Ліщишина, засновниця агенції" />
+              <Image src="/assets/img/founder.jpg" width="547" height="740" alt="Світлана, засновниця агенції" />
             </div>
             <div className="founder-name">
-              <strong>Світлана Ліщишина</strong>
+              <strong>Світлана</strong>
               {" "}
               <span>засновниця агенції</span>
             </div>

@@ -29,7 +29,7 @@ export function organizationLd(): object[] {
       email: CONTACTS.email,
       areaServed: "UA",
       inLanguage: "uk",
-      founder: { "@type": "Person", name: "Світлана Ліщишина" },
+      founder: { "@type": "Person", name: "Світлана" },
       sameAs: [CONTACTS.instagram, CONTACTS.telegram],
       knowsAbout: ["Meta Ads", "Performance-маркетинг", "Таргетована реклама", "ROAS"],
     },

@@ -217,7 +217,7 @@ export default function CasesIndex() {
           <h2 className="h2" data-split="">Клієнти — своїми словами</h2>
         </div>
         <div className="vids">
-          <button className="vid-tile" type="button" data-video="/assets/video/review-1.mp4">
+          <button className="vid-tile" type="button" data-video="/assets/video/review-daryna.mp4">
             <Image src="/assets/img/cases/video/review-1.jpg" alt="Відеовідгук Дарини: «Такої якості заявок раніше не було»" width="1440" height="758" />
             {" "}
             <span className="vid-time">0:37</span>
@@ -225,7 +225,7 @@ export default function CasesIndex() {
             <span className="vid-play" aria-hidden="true"></span>
           </button>
           {" "}
-          <button className="vid-tile" type="button" data-video="/assets/video/review-2.mp4">
+          <button className="vid-tile" type="button" data-video="/assets/video/review-khrystyna.mp4">
             <Image src="/assets/img/cases/video/review-2.jpg" alt="Відеовідгук Христини: «За пів місяця заповнили запис на місяць вперед»" width="1440" height="758" />
             {" "}
             <span className="vid-time">0:44</span>
@@ -233,7 +233,7 @@ export default function CasesIndex() {
             <span className="vid-play" aria-hidden="true"></span>
           </button>
           {" "}
-          <button className="vid-tile" type="button" data-video="/assets/video/review-3.mp4">
+          <button className="vid-tile" type="button" data-video="/assets/video/review-yuliia.mp4">
             <Image src="/assets/img/cases/video/review-3.jpg" alt="Відеовідгук Юлії: «Мене чують, швидко реагують і все контролюють»" width="1440" height="758" />
             {" "}
             <span className="vid-time">1:26</span>

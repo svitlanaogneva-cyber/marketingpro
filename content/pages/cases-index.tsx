@@ -226,7 +226,7 @@ export default function CasesIndex() {
           </button>
           {" "}
           <button className="vid-tile" type="button" data-video="/assets/video/review-2.mp4">
-            <Image src="/assets/img/cases/video/review-2.jpg" alt="Відеовідгук Христини: «Мене чують, швидко реагують і все контролюють»" width="1440" height="758" />
+            <Image src="/assets/img/cases/video/review-2.jpg" alt="Відеовідгук Христини: «За пів місяця заповнили запис на місяць вперед»" width="1440" height="758" />
             {" "}
             <span className="vid-time">0:44</span>
             {" "}
@@ -234,7 +234,7 @@ export default function CasesIndex() {
           </button>
           {" "}
           <button className="vid-tile" type="button" data-video="/assets/video/review-3.mp4">
-            <Image src="/assets/img/cases/video/review-3.jpg" alt="Відеовідгук Юлії: «За пів місяця заповнили запис на місяць вперед»" width="1440" height="758" />
+            <Image src="/assets/img/cases/video/review-3.jpg" alt="Відеовідгук Юлії: «Мене чують, швидко реагують і все контролюють»" width="1440" height="758" />
             {" "}
             <span className="vid-time">1:26</span>
             {" "}

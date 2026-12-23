@@ -12,7 +12,7 @@
     "test": "node --experimental-strip-types --no-warnings --test tests/lead.test.ts tests/sheet-columns.test.ts tests/apps-script.test.mjs"
   },
   "dependencies": {
-    "next": "^16.3.7",
+    "next": "^16.5.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

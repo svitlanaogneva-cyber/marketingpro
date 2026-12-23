@@ -24,7 +24,7 @@ export default function CaseBags() {
           </Link>
         </div>
         <figure className="chero-media">
-          <Image src="/assets/img/cases/bags/cover.jpg" alt="Кейс marketingpro: Онлайн-магазин жіночих сумок" width="900" height="675" sizes="(max-width: 900px) 100vw, 640px" />
+          <Image src="/assets/img/cases/bags/cover.jpg" alt="Кейс marketingpro: Онлайн-магазин жіночих сумок" width="900" height="675" sizes="(max-width: 900px) 100vw, 640px" loading="eager" fetchPriority="high" />
           <figcaption>
             <b>×7</b>
             <i>

@@ -1077,8 +1077,10 @@ body.lbox-open { overflow: hidden; }
 .sticky-cta .btn { width: 100%; justify-content: center; }
 
 /* один-єдиний reveal (герой) */
-.fade { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-.fade.in { opacity: 1; transform: none; }
+/* перший екран виїжджає чистим CSS і видимий одразу: коли його ховала opacity до завантаження JS,
+   головне фото зʼявлялося на секунди пізніше (LCP) */
+.fade { animation: rise .8s var(--ease); }
+@keyframes rise { from { transform: translateY(16px); } }
 
 /* поява секцій при скролі — блок «доїжджає», а не виникає ривком.
    Спрацьовує один раз: повторний прохід сторінкою вже не мерехтить */
@@ -1091,7 +1093,8 @@ body.lbox-open { overflow: hidden; }
 .pain-row.reveal { transition-duration: .8s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade, .reveal { opacity: 1; transform: none; transition: none; }
+  .fade { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
   .media img, .directory a { transition: none; }
 }
 

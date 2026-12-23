@@ -34,7 +34,7 @@ for (const [route, file] of routes) {
   const h1s = html.match(/<h1[\s>]/g) || [];
 
   if (!title || title.length < 10) fail(route, "порожній або надто короткий <title>");
-  if (title && title.length > 100) fail(route, `надто довгий <title> (${title.length} символів): ${title.slice(0, 60)}…`);
+  if (title && title.length > 70) fail(route, `надто довгий <title> (${title.length} символів): ${title.slice(0, 60)}…`);
   if (!desc || desc.length < 50) fail(route, "порожній або надто короткий meta description");
   if (!canonical) fail(route, "немає canonical");
   else if (!canonical.startsWith("https://") || canonical.endsWith(".html")) fail(route, `некоректний canonical: ${canonical}`);
@@ -52,9 +52,12 @@ for (const [route, file] of routes) {
   titles.add(title); descriptions.add(desc);
 
   const ldTypes = [...html.matchAll(/"@type":"([A-Za-z]+)"/g)].map((m) => m[1]);
-  const need = { "/": ["ProfessionalService", "WebSite", "FAQPage"], "/academy": ["Course", "BreadcrumbList"], "/cases": ["ItemList", "BreadcrumbList"] }[route] || (route.startsWith("/cases/") ? ["BreadcrumbList"] : []);
+  const need = { "/": ["Organization", "WebSite", "FAQPage"], "/academy": ["Course", "BreadcrumbList"], "/cases": ["ItemList", "BreadcrumbList", "VideoObject"] }[route] || (route.startsWith("/cases/") ? ["BreadcrumbList", "Article"] : []);
   for (const t of need) if (!ldTypes.includes(t)) fail(route, `немає JSON-LD типу ${t}`);
+  if (/href="[^"]*\?from=/.test(html)) fail(route, "внутрішнє посилання з ?from= — дубль адреси для пошуковика");
   if (route === "/") {
+    const visible = html.replace(/<script[\s\S]*?<\/script>/g, "");
+    for (const [, name] of html.matchAll(/"@type":"Service","name":"([^"]+)"/g)) if (!visible.includes(name)) fail(route, `послуги «${name}» з розмітки немає на сторінці`);
     const faqVisible = (html.match(/class="qa-q"/g) || []).length;
     const faqLd = (html.match(/"@type":"Question"/g) || []).length;
     if (faqVisible !== faqLd) fail(route, `FAQ у розмітці (${faqLd}) не збігається з видимим (${faqVisible})`);

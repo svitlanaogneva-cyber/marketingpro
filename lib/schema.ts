@@ -3,7 +3,8 @@
  * (тексти FAQ, тривалість програм, контакти), нічого не вигадуємо: розмітка має збігатися з видимим вмістом.
  */
 import { FAQ } from "@/content/faq";
-import { SITE_NAME, SITE_URL, cases } from "@/lib/site";
+import { REVIEW_VIDEOS } from "@/content/videos";
+import { SITE_NAME, SITE_URL, cases, type CaseMeta } from "@/lib/site";
 
 const CTX = "https://schema.org";
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -11,24 +12,43 @@ const SITE_ID = `${SITE_URL}/#website`;
 
 export const CONTACTS = {
   email: "marketingpro.ua@gmail.com",
+  phone: "+380637194373",
   instagram: "https://www.instagram.com/marketingpro.company/",
   telegram: "https://t.me/marketingpro_ua",
 } as const;
+
+/** Послуги з блоку «Спектр наших рішень» на головній (збіг із видимим текстом перевіряє scripts/verify-build.mjs). */
+const SERVICES = [
+  "Повний супровід бізнесу",
+  "Маркетингова стратегія",
+  "Meta Ads",
+  "SMM та контент-маркетинг",
+  "Аудит бізнесу та маркетингу",
+  "Розробка сайтів і лендінгів",
+  "Індивідуальне наставництво",
+  "Стратегічна бізнес-консультація",
+];
+
+const ORG_REF = { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: `${SITE_URL}/` };
 
 /** Компанія + сайт. Виводимо на головній; решта сторінок посилаються на неї через @id. */
 export function organizationLd(): object[] {
   return [
     {
       "@context": CTX,
-      "@type": "ProfessionalService",
+      "@type": "Organization", // не ProfessionalService: це LocalBusiness, а він вимагає поштової адреси
       "@id": ORG_ID,
-      name: `${SITE_NAME} — агенція таргетованої реклами`,
-      alternateName: SITE_NAME,
+      name: SITE_NAME,
+      alternateName: `${SITE_NAME} — агенція таргетованої реклами`,
       url: `${SITE_URL}/`,
       description: "Performance-маркетинг у Meta Ads: воронки, що приносять підтверджені продажі.",
+      logo: `${SITE_URL}/icon`,
+      image: `${SITE_URL}/og/home.png`,
       email: CONTACTS.email,
+      telephone: CONTACTS.phone,
+      contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: CONTACTS.phone, email: CONTACTS.email, availableLanguage: "uk" },
       areaServed: "UA",
-      inLanguage: "uk",
+      makesOffer: SERVICES.map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
       founder: { "@type": "Person", name: "Світлана" },
       sameAs: [CONTACTS.instagram, CONTACTS.telegram],
       knowsAbout: ["Meta Ads", "Performance-маркетинг", "Таргетована реклама", "ROAS"],
@@ -75,7 +95,7 @@ export function coursesLd(): object[] {
   const base = {
     "@context": CTX,
     "@type": "Course",
-    provider: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
+    provider: ORG_REF,
     inLanguage: "uk",
     url: `${SITE_URL}/academy`,
   };
@@ -109,4 +129,35 @@ export function casesListLd(): object {
       name: c.title.replace(/\s+—\s+кейс marketingpro$/i, ""),
     })),
   };
+}
+
+/** Кейс як стаття: заголовок, фото, автор-агенція, дата оновлення з content/meta.json. */
+export function caseArticleLd(c: CaseMeta): object {
+  return {
+    "@context": CTX,
+    "@type": "Article",
+    headline: c.seoTitle,
+    description: c.seoDescription,
+    image: [`${SITE_URL}/assets/img/cases/${c.slug}/cover.jpg`, `${SITE_URL}/og/${c.slug}.png`],
+    dateModified: c.updated,
+    inLanguage: "uk",
+    mainEntityOfPage: c.canonical,
+    author: ORG_REF,
+    publisher: ORG_REF,
+  };
+}
+
+export function reviewVideosLd(): object[] {
+  return REVIEW_VIDEOS.map((v) => ({
+    "@context": CTX,
+    "@type": "VideoObject",
+    name: v.name,
+    description: v.description,
+    thumbnailUrl: SITE_URL + v.poster,
+    contentUrl: SITE_URL + v.src,
+    uploadDate: v.uploaded,
+    duration: `PT${v.seconds}S`,
+    inLanguage: "uk",
+    publisher: ORG_REF,
+  }));
 }

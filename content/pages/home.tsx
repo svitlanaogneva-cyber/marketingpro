@@ -8,7 +8,7 @@ export default function Home() {
       <section className="hero hero--card">
         <div className="hero-card fade">
           <div className="hero-photo" aria-hidden="true">
-            <Image src="/assets/img/hero-bg.jpg" alt="" width="2000" height="1500" sizes="100vw" preload />
+            <Image src="/assets/img/hero-bg.jpg" alt="" width="2000" height="1500" sizes="100vw" loading="eager" fetchPriority="high" />
           </div>
           <div className="label-group">
             <span className="label">Таргет</span>
@@ -25,7 +25,7 @@ export default function Home() {
               <span className="ln2">заробляти більше</span>
             </h1>
             <p className="lead">
-              Працюємо з різними бюджетами. Розробляємо індивідуальну стратегію під ваш бізнес. Працюємо лише на результат.
+              Агенція таргетованої реклами в Instagram і Facebook. Працюємо з різними бюджетами. Розробляємо індивідуальну стратегію під ваш бізнес. Працюємо лише на результат.
             </p>
             <div className="hero-cta">
               <a href="#contact" className="btn btn--signal btn--lg">
@@ -210,7 +210,7 @@ export default function Home() {
         </div>
         <div className="gal gal--cases" data-nav-label="кейс">
           <div className="gal-track" tabIndex={0} role="group" aria-label="Кейси агенції">
-            <Link className="ccard" href="/cases/furniture?from=home">
+            <Link className="ccard" href="/cases/furniture">
               <span className="ccard-media">
                 <Image src="/assets/img/cases/furniture/cover.jpg" alt="Кейс marketingpro: Виробництво меблів" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" />
                 {" "}
@@ -232,7 +232,7 @@ export default function Home() {
               </span>
             </Link>
             {" "}
-            <Link className="ccard" href="/cases/apparel?from=home">
+            <Link className="ccard" href="/cases/apparel">
               <span className="ccard-media">
                 <Image src="/assets/img/cases/apparel/cover.jpg" alt="Кейс marketingpro: Український бренд одягу з власним виробництвом" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" />
                 {" "}
@@ -254,7 +254,7 @@ export default function Home() {
               </span>
             </Link>
             {" "}
-            <Link className="ccard" href="/cases/language?from=home">
+            <Link className="ccard" href="/cases/language">
               <span className="ccard-media">
                 <Image src="/assets/img/cases/language/cover.jpg" alt="Кейс marketingpro: Школа іноземних мов" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" />
                 {" "}
@@ -276,7 +276,7 @@ export default function Home() {
               </span>
             </Link>
             {" "}
-            <Link className="ccard" href="/cases/bags?from=home">
+            <Link className="ccard" href="/cases/bags">
               <span className="ccard-media">
                 <Image src="/assets/img/cases/bags/cover.jpg" alt="Кейс marketingpro: Онлайн-магазин жіночих сумок" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" />
                 {" "}
@@ -298,7 +298,7 @@ export default function Home() {
               </span>
             </Link>
             {" "}
-            <Link className="ccard" href="/cases/flowers?from=home">
+            <Link className="ccard" href="/cases/flowers">
               <span className="ccard-media">
                 <Image src="/assets/img/cases/flowers/cover.jpg" alt="Кейс marketingpro: Мережа магазинів квітів" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" />
                 {" "}
@@ -320,7 +320,7 @@ export default function Home() {
               </span>
             </Link>
             {" "}
-            <Link className="ccard" href="/cases/dental?from=home">
+            <Link className="ccard" href="/cases/dental">
               <span className="ccard-media">
                 <Image src="/assets/img/cases/dental/cover.jpg" alt="Кейс marketingpro: Стоматологічна клініка" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" />
                 {" "}
@@ -342,7 +342,7 @@ export default function Home() {
               </span>
             </Link>
             {" "}
-            <Link className="ccard" href="/cases/beauty?from=home">
+            <Link className="ccard" href="/cases/beauty">
               <span className="ccard-media">
                 <Image src="/assets/img/cases/beauty/cover.jpg" alt="Кейс marketingpro: Студія краси повного циклу" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" />
                 {" "}
@@ -364,7 +364,7 @@ export default function Home() {
               </span>
             </Link>
             {" "}
-            <Link className="ccard" href="/cases/gym?from=home">
+            <Link className="ccard" href="/cases/gym">
               <span className="ccard-media">
                 <Image src="/assets/img/cases/gym/cover.jpg" alt="Кейс marketingpro: Запуск спортзалу з нуля" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" />
                 {" "}
@@ -386,7 +386,7 @@ export default function Home() {
               </span>
             </Link>
             {" "}
-            <Link className="ccard" href="/cases/keratin?from=home">
+            <Link className="ccard" href="/cases/keratin">
               <span className="ccard-media">
                 <Image src="/assets/img/cases/keratin/cover.jpg" alt="Кейс marketingpro: Майстер кератину" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" />
                 {" "}

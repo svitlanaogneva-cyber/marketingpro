@@ -15,7 +15,7 @@ export default function CasesIndex() {
         <div className="ccards-grid" id="caseCards">
           <Link className="ccard" href="/cases/furniture">
             <span className="ccard-media">
-              <Image src="/assets/img/cases/furniture/cover.jpg" alt="Кейс marketingpro: Виробництво меблів" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" />
+              <Image src="/assets/img/cases/furniture/cover.jpg" alt="Кейс marketingpro: Виробництво меблів" width="900" height="675" sizes="(max-width: 700px) 100vw, 420px" loading="eager" fetchPriority="high" />
               {" "}
               <span className="ccard-fallback" aria-hidden="true">
                 <span className="v">2584%</span>

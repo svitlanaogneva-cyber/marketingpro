@@ -8,6 +8,9 @@ export const SITE_NAME = "marketingpro";
 type PageMeta = { title: string; description: string; canonical: string; ogImage: string; ogType: string; ld: object[]; updated: string };
 
 export type CaseMeta = PageMeta & {
+  /** Заголовок і опис для видачі Google. `title`/`description` лишаються джерелом для превʼю в соцмережах і списків. */
+  seoTitle: string;
+  seoDescription: string;
   slug: string;
   label: string;
   prev: { slug: string; name: string } | null;
@@ -31,22 +34,24 @@ export const cases: CaseMeta[] = (() => {
 /** Відносний шлях із абсолютного канонічного URL. */
 const pathOf = (canonical: string) => new URL(canonical).pathname;
 
-export function buildMetadata(p: PageMeta): Metadata {
+export function buildMetadata(p: PageMeta & { seoTitle?: string; seoDescription?: string }): Metadata {
+  const title = p.seoTitle ?? p.title;
+  const description = p.seoDescription ?? p.description;
   const path = pathOf(p.canonical);
   const image = p.ogImage.replace("https://marketingpro.company", "");
   return {
-    title: { absolute: p.title },
-    description: p.description,
+    title: { absolute: title },
+    description,
     alternates: { canonical: path },
     openGraph: {
       type: p.ogType === "article" ? "article" : "website",
       locale: "uk_UA",
       siteName: SITE_NAME,
-      title: p.title,
-      description: p.description,
+      title,
+      description,
       url: path,
-      images: [{ url: image, width: 1200, height: 630, type: "image/png", alt: p.title }],
+      images: [{ url: image, width: 1200, height: 630, type: "image/png", alt: title }],
     },
-    twitter: { card: "summary_large_image", title: p.title, description: p.description, images: [{ url: image, alt: p.title }] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: image, alt: title }] },
   };
 }

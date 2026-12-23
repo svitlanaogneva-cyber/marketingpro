@@ -20,13 +20,15 @@ const unbounded = Unbounded({
 const nunito = Nunito_Sans({
   subsets: ["cyrillic", "latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-nunito",
 });
 
 export const metadata: Metadata = {
+  title: "marketingpro",
   metadataBase: new URL(SITE_URL),
+  // Дозволяємо Google великі картинки, повні уривки й превʼю відео у видачі
+  robots: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
 };
 
 export const viewport: Viewport = { themeColor: "#FDFCFC" };

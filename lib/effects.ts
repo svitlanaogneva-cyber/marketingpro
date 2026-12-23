@@ -141,16 +141,6 @@ export function initEffects(): Cleanup {
 
   /* ================= main.js ================= */
 
-  /* один fade на завантаженні (герой) */
-  const fades = $$(".fade");
-  if (reduce) {
-    fades.forEach((el) => el.classList.add("in"));
-  } else {
-    requestAnimationFrame(() =>
-      fades.forEach((el, i) => timers.push(window.setTimeout(() => el.classList.add("in"), 60 + i * 90))),
-    );
-  }
-
   /* відгуки в кейсах: кожен скрін іде в коротшу з двох колонок */
   $$(".revs").forEach((revs) => {
     if (revs.classList.contains("revs--masonry")) return;
@@ -319,12 +309,22 @@ export function initEffects(): Cleanup {
     if (img.complete && img.naturalWidth === 0) fail();
   });
 
-  /* «назад» угорі кейсу підлаштовується під те, звідки людина прийшла (?from=home) */
+  /* «назад» угорі кейсу веде туди, звідки людина прийшла. Памʼятаємо це в sessionStorage, а не в ?from=home:
+     параметр у посиланнях плодив для Google дублі адрес кейсів. */
+  document.addEventListener("click", (e) => {
+    const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="/cases/"]');
+    if (!a) return;
+    try { sessionStorage.setItem("mp_case_from", location.pathname === "/" ? new URL(a.href).pathname : ""); } catch { /* сховище вимкнено */ }
+  }, { signal, capture: true });
   const back = document.querySelector<HTMLAnchorElement>(".case-back a");
-  if (back && new URLSearchParams(location.search).get("from") === "home") {
-    back.setAttribute("href", "/");
-    const lbl = back.querySelector(".lbl");
-    if (lbl) lbl.textContent = "Головна";
+  if (back) {
+    let fromHome = false;
+    try { fromHome = sessionStorage.getItem("mp_case_from") === location.pathname; } catch { /* сховище вимкнено */ }
+    if (fromHome) {
+      back.setAttribute("href", "/");
+      const lbl = back.querySelector(".lbl");
+      if (lbl) lbl.textContent = "Головна";
+    }
   }
 
   /* карусель скрінів — навігація будується з JS, щоб лічильник не розʼїжджався з розміткою */

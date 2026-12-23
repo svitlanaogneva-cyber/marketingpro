@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Contact from "@/components/Contact";
 import JsonLd from "@/components/JsonLd";
 import { caseBodies } from "@/content/cases";
+import { caseArticleLd } from "@/lib/schema";
 import { buildMetadata, cases } from "@/lib/site";
 
 /* Усі кейси генеруються на етапі збірки — у HTML одразу є контент і метадані. */
@@ -26,7 +27,7 @@ export default async function CasePage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={c.ld} />
+      <JsonLd data={[...c.ld, caseArticleLd(c)]} />
       <nav className="case-back wrap" aria-label="Навігація">
         <Link href="/cases">
           <span className="arr" aria-hidden="true">←</span>

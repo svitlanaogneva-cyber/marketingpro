@@ -961,9 +961,9 @@ body.lbox-open { overflow: hidden; }
 .faq-list { border-top: 1px solid var(--line); }
 .qa { border-bottom: 1px solid var(--line); }
 .qa-q { display: grid; grid-template-columns: 1fr 28px; gap: 20px; align-items: center; width: 100%; padding: 22px 2px; text-align: left; }
-.qa-q h3 { transition: transform .25s var(--ease); }
-.qa-q:hover h3 { transform: translateX(8px); }
-.qa h3 { font-family: var(--f-display); font-weight: var(--fw-text); font-size: var(--fs-h5); line-height: var(--lh-title); text-wrap: pretty; }
+.qa-q .qa-t { transition: transform .25s var(--ease); }
+.qa-q:hover .qa-t { transform: translateX(8px); }
+.qa h3, .qa-q { font-family: var(--f-display); letter-spacing: var(--ls-heading); font-weight: var(--fw-text); font-size: var(--fs-h5); line-height: var(--lh-title); text-wrap: pretty; }
 /* balance ділив коротке питання навпіл і лишав праворуч порожню третину рядка */
 
 /* плюс, що стає мінусом — намальований двома смужками, без іконкового шрифту */

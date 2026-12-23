@@ -75,7 +75,7 @@ export default function Contact() {
                 <div className="field">
                   <label htmlFor="contactField">
                     Телефон або Telegram для звʼязку{" "}
-                    <span className="req" aria-label="обовʼязкове поле">*</span>
+                    <span className="req" role="img" aria-label="обовʼязкове поле">*</span>
                   </label>
                   {" "}
                   <input type="text" id="contactField" name="contact" autoComplete="tel" spellCheck="false" placeholder="+38 0__ ___ __ __ або @нік" required />

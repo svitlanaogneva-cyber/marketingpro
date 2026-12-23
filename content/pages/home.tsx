@@ -535,10 +535,12 @@ export default function Home() {
           <div className="faq-list">
             {FAQ.map((item) => (
               <div className="qa" key={item.q}>
-                <button className="qa-q" type="button" aria-expanded="false">
-                  <h3>{item.q}</h3>
-                  <span className="qa-ic" aria-hidden="true"></span>
-                </button>
+                <h3>
+                  <button className="qa-q" type="button" aria-expanded="false">
+                    <span className="qa-t">{item.q}</span>
+                    <span className="qa-ic" aria-hidden="true"></span>
+                  </button>
+                </h3>
                 <div className="qa-a">
                   <div>
                     {item.a.map((t) => (
